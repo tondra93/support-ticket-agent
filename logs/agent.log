@@ -273,3 +273,152 @@
 2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1008 reason='category=refund always escalates'
 2026-08-19 22:07:10 | INFO    | ticket_agent.database | database saved result for T-1008
 2026-08-19 22:07:10 | INFO    | ticket_agent |   -> category=refund decision=escalate (95.1ms)
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:07 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:26:07 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:07 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:26:07 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query='App crashes when I open it The app crashes as soon as I open it after the latest update.' results=2
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=lookup_customer email=test@example.com tier=standard
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=send_email to=test@example.com subject='Re: your technical request'
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database saved result for T-API-1
+2026-08-19 22:26:07 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:07 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:26:07 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=billing query='Billing question When do you charge my card each month?' results=2
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=billing results=2
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=lookup_customer email=test@example.com tier=standard
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=send_email to=test@example.com subject='Re: your billing request'
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database saved result for T-API-2
+2026-08-19 22:26:07 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database saved result for T-DB-1
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database saved result for T-DB-1
+2026-08-19 22:26:07 | INFO    | ticket_agent.database | database saved result for T-DB-2
+2026-08-19 22:26:07 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=billing query='' results=2
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=billing results=2
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=not_a_real_category results=0
+2026-08-19 22:26:07 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=billing query='' results=1
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=billing results=1
+2026-08-19 22:26:07 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query='the app crashes when I try to log in' results=2
+2026-08-19 22:26:07 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:26:08 | INFO    | ticket_agent.tools | tool=lookup_customer email=vip@example.com tier=enterprise
+2026-08-19 22:26:08 | INFO    | ticket_agent.tools | tool=lookup_customer email=nobody@nowhere.com tier=standard
+2026-08-19 22:26:08 | INFO    | ticket_agent.tools | tool=send_email to=a@b.com subject='Subject'
+2026-08-19 22:26:08 | INFO    | ticket_agent.tools | tool=send_email to=a@b.com subject='Subject'
+2026-08-19 22:26:08 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1 reason='test reason'
+2026-08-19 22:26:20 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:26:20 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:26:31 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=account query='How do I reset my password? I forgot my password and the reset email never arrived.' results=2
+2026-08-19 22:26:31 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=account results=2
+2026-08-19 22:26:31 | INFO    | ticket_agent.tools | tool=lookup_customer email=test@example.com tier=standard
+2026-08-19 22:26:31 | INFO    | ticket_agent.tools | tool=send_email to=test@example.com subject='Re: your account request'
+2026-08-19 22:26:31 | INFO    | ticket_agent.database | database saved result for T-CURL-1
+2026-08-19 22:26:43 | INFO    | ticket_agent | Running in 'fallback' mode (no API key found -- using rule-based fallback)
+2026-08-19 22:26:43 | INFO    | ticket_agent | Processing T-1001: 'App crashes every time I open it'
+2026-08-19 22:26:44 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query='App crashes every time I open it Every time I open the app on my phone it crashes immediately. This started after the last update. Can you help?' results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=lookup_customer email=standard@example.com tier=standard
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1001 reason='urgent priority'
+2026-08-19 22:26:44 | INFO    | ticket_agent.database | database saved result for T-1001
+2026-08-19 22:26:44 | INFO    | ticket_agent |   -> category=technical decision=escalate (917.0ms)
+2026-08-19 22:26:44 | INFO    | ticket_agent | Processing T-1002: 'Double charged this month'
+2026-08-19 22:26:44 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=refund query='Double charged this month I was charged twice for my subscription this month. Please look into this and refund the duplicate charge.' results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=refund results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=lookup_customer email=vip@example.com tier=enterprise
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1002 reason='category=refund always escalates'
+2026-08-19 22:26:44 | INFO    | ticket_agent.database | database saved result for T-1002
+2026-08-19 22:26:44 | INFO    | ticket_agent |   -> category=refund decision=escalate (115.5ms)
+2026-08-19 22:26:44 | INFO    | ticket_agent | Processing T-1003: 'This is UNACCEPTABLE'
+2026-08-19 22:26:44 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query="This is UNACCEPTABLE I have been trying to reach support for a week about my broken account access. This is absolutely unacceptable and I am considering a lawsuit if this isn't fixed immediately." results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=lookup_customer email=angry.customer@example.com tier=pro
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1003 reason='angry sentiment detected; urgent priority'
+2026-08-19 22:26:44 | INFO    | ticket_agent.database | database saved result for T-1003
+2026-08-19 22:26:44 | INFO    | ticket_agent |   -> category=technical decision=escalate (136.9ms)
+2026-08-19 22:26:44 | INFO    | ticket_agent | Processing T-1004: 'How do I reset my password'
+2026-08-19 22:26:44 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=account query='How do I reset my password I forgot my password and the reset email never arrived. Can someone help me log back in?' results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=account results=2
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=lookup_customer email=newuser@example.com tier=standard
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=send_email to=newuser@example.com subject='Re: your account request'
+2026-08-19 22:26:44 | INFO    | ticket_agent.database | database saved result for T-1004
+2026-08-19 22:26:44 | INFO    | ticket_agent |   -> category=account decision=auto_respond (128.7ms)
+2026-08-19 22:26:44 | INFO    | ticket_agent | Processing T-1005: 'Feature suggestion'
+2026-08-19 22:26:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=feature_request results=0
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=lookup_customer email=standard@example.com tier=standard
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1005 reason='low draft confidence (0.45)'
+2026-08-19 22:26:45 | INFO    | ticket_agent.database | database saved result for T-1005
+2026-08-19 22:26:45 | INFO    | ticket_agent |   -> category=feature_request decision=escalate (123.2ms)
+2026-08-19 22:26:45 | INFO    | ticket_agent | Processing T-1006: 'CLICK HERE TO WIN A FREE PRIZE!!!'
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=spam results=0
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=lookup_customer email=prospect@example.com tier=standard
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1006 reason='angry sentiment detected; low draft confidence (0.45)'
+2026-08-19 22:26:45 | INFO    | ticket_agent.database | database saved result for T-1006
+2026-08-19 22:26:45 | INFO    | ticket_agent |   -> category=spam decision=escalate (149.6ms)
+2026-08-19 22:26:45 | INFO    | ticket_agent | Processing T-1007: 'Sync not working between devices'
+2026-08-19 22:26:45 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query="Sync not working between devices My data isn't syncing between my laptop and phone anymore. It was working fine last week." results=2
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=lookup_customer email=standard@example.com tier=standard
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=send_email to=standard@example.com subject='Re: your technical request'
+2026-08-19 22:26:45 | INFO    | ticket_agent.database | database saved result for T-1007
+2026-08-19 22:26:45 | INFO    | ticket_agent |   -> category=technical decision=auto_respond (125.2ms)
+2026-08-19 22:26:45 | INFO    | ticket_agent | Processing T-1008: 'Refund request outside window'
+2026-08-19 22:26:45 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=refund query="Refund request outside window I know it's been about a month, but I'd like to request a refund for last month's charge. I haven't used the product much." results=2
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=refund results=2
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=lookup_customer email=vip@example.com tier=enterprise
+2026-08-19 22:26:45 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1008 reason='category=refund always escalates'
+2026-08-19 22:26:45 | INFO    | ticket_agent.database | database saved result for T-1008
+2026-08-19 22:26:45 | INFO    | ticket_agent |   -> category=refund decision=escalate (172.0ms)
+2026-08-19 22:32:59 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:32:59 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:32:59 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:34:13 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:34:18 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:34:18 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:40:13 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=account query='How do I reset my password? I forgot my password and the reset email never arrived.' results=2
+2026-08-19 22:40:13 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=account results=2
+2026-08-19 22:40:13 | INFO    | ticket_agent.tools | tool=lookup_customer email=customer@example.com tier=standard
+2026-08-19 22:40:13 | INFO    | ticket_agent.tools | tool=send_email to=customer@example.com subject='Re: your account request'
+2026-08-19 22:40:13 | INFO    | ticket_agent.database | database saved result for T-12345
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:46:44 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:46:44 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:46:44 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:46:44 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query='App crashes when I open it The app crashes as soon as I open it after the latest update.' results=2
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=lookup_customer email=test@example.com tier=standard
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=send_email to=test@example.com subject='Re: your technical request'
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database saved result for T-API-1
+2026-08-19 22:46:44 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:46:44 | INFO    | ticket_agent.api | API startup complete (mode=fallback, graph loaded)
+2026-08-19 22:46:44 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=billing query='Billing question When do you charge my card each month?' results=2
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=billing results=2
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=lookup_customer email=test@example.com tier=standard
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=send_email to=test@example.com subject='Re: your billing request'
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database saved result for T-API-2
+2026-08-19 22:46:44 | INFO    | ticket_agent.api | API shutdown
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database saved result for T-DB-1
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database initialized at /Users/nahianbeentefiruj/Desktop/support-ticket-agent/output/agent.db
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database saved result for T-DB-1
+2026-08-19 22:46:44 | INFO    | ticket_agent.database | database saved result for T-DB-2
+2026-08-19 22:46:44 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=billing query='' results=2
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=billing results=2
+2026-08-19 22:46:44 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=not_a_real_category results=0
+2026-08-19 22:46:45 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=billing query='' results=1
+2026-08-19 22:46:45 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=billing results=1
+2026-08-19 22:46:45 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query='the app crashes when I try to log in' results=2
+2026-08-19 22:46:45 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:46:45 | INFO    | ticket_agent.tools | tool=lookup_customer email=vip@example.com tier=enterprise
+2026-08-19 22:46:45 | INFO    | ticket_agent.tools | tool=lookup_customer email=nobody@nowhere.com tier=standard
+2026-08-19 22:46:45 | INFO    | ticket_agent.tools | tool=send_email to=a@b.com subject='Subject'
+2026-08-19 22:46:45 | INFO    | ticket_agent.tools | tool=send_email to=a@b.com subject='Subject'
+2026-08-19 22:46:45 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1 reason='test reason'

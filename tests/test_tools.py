@@ -48,6 +48,11 @@ def test_send_email_returns_sent_status():
     assert result["to"] == "a@b.com"
 
 
+def test_send_email_uses_mock_provider_without_sendgrid_config():
+    result = send_email("a@b.com", "Subject", "Body")
+    assert result["provider"] == "mock"
+
+
 def test_assign_to_human_returns_escalated_status():
     result = assign_to_human("T-1", "test reason")
     assert result["status"] == "escalated"

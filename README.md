@@ -1,10 +1,14 @@
 # Support Ticket Triage Agent
 
-An agentic workflow, built with **LangGraph**, that reads incoming customer
-support tickets, classifies them, retrieves relevant knowledge-base articles,
-drafts a grounded reply, and decides whether to send the reply or escalate
-the ticket to a human — with structured outputs, tool-calling, vector-based
-retrieval, SQLite persistence, and full logging at every step.
+An agentic workflow, built with **LangGraph**, exposed over a **FastAPI**
+service, that reads incoming customer support tickets, classifies them,
+retrieves relevant knowledge-base articles, drafts a grounded reply, and
+decides whether to send the reply or escalate the ticket to a human — with
+structured outputs, tool-calling, vector-based retrieval, SQLite persistence,
+real email delivery via SendGrid, and full logging at every step.
+
+Includes a sample **n8n** workflow so the agent can be wired into a no-code
+automation platform.
 
 ## Business problem
 
@@ -38,10 +42,14 @@ a human, instead of trying to automate everything indiscriminately.
   "when do we trust the AI" decision explicit and auditable rather than
   buried inside a prompt.
 - **escalate / respond** — call `assign_to_human()` or `send_email()`
-  respectively and record the decision and reason.
+  respectively and record the decision and reason. Email delivery can use
+  SendGrid when configured; otherwise it falls back to a safe mock.
 - **persist** — every ticket, classification, draft, and decision is saved
   to a local SQLite database (`output/agent.db`) for auditability and
   downstream analytics.
+- **serve** — a FastAPI app (`api.py`) exposes `/health`, `/stats`, and
+  `/process-ticket` endpoints, plus CORS for integration with n8n, Make, or
+  Zapier.
 
 Every node operates on a shared, typed `AgentState`, so nodes can be unit
 tested independently of the full graph (see `tests/test_agent.py`).
@@ -92,10 +100,58 @@ Get a free Gemini key (no credit card) at https://aistudio.google.com/apikey
 
 ## Usage
 
+### CLI
+
 ```bash
 python main.py
 python main.py --tickets path/to/other_tickets.json
 ```
+
+### API server
+
+```bash
+python api.py
+# or with uvicorn directly:
+uvicorn api:app --reload --host 0.0.0.0 --port 8000
+```
+
+Endpoints:
+- `GET /health` — service status and active LLM mode.
+- `GET /stats` — aggregate stats from SQLite.
+- `POST /process-ticket` — run a single ticket through the agent.
+
+Example:
+
+```bash
+curl -X POST http://localhost:8000/process-ticket \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ticket_id": "T-12345",
+    "customer_email": "customer@example.com",
+    "subject": "How do I reset my password?",
+    "body": "I forgot my password and the reset email never arrived."
+  }'
+```
+
+### Real email delivery with SendGrid
+
+To send actual emails instead of mocking them, set `SENDGRID_API_KEY` and
+`SENDGRID_FROM_EMAIL` in your `.env`:
+
+```bash
+SENDGRID_API_KEY=SG.xxx
+SENDGRID_FROM_EMAIL=support@yourdomain.com
+```
+
+The agent will use SendGrid for `send_email` calls and fall back to the mock
+if SendGrid is unavailable.
+
+### n8n automation
+
+Import `n8n/support_ticket_workflow.json` into n8n. It receives tickets via
+webhook, calls the FastAPI `/process-ticket` endpoint, and routes the result
+to Slack based on `decision.action`. See `n8n/README.md` for full setup
+instructions.
 
 ## Sample results (fallback mode, 8 sample tickets)
 
@@ -127,13 +183,13 @@ to `output/results.jsonl`; full execution logs are written to
 pytest tests/ -v
 ```
 
-24 tests covering: schema validation (including rejecting invalid
+28 tests covering: schema validation (including rejecting invalid
 enum values and out-of-range confidence scores), mock tool behavior,
 vector KB ranking, fallback classification heuristics, routing logic for
 every escalation condition, LLM failure fallback, database persistence,
-a labeled evaluation benchmark, and one full end-to-end graph run.
-Tests run entirely in fallback mode — no API key or network access
-required.
+FastAPI endpoints, SendGrid fallback, a labeled evaluation benchmark, and
+one full end-to-end graph run. Tests run entirely in fallback mode — no API
+key or network access required.
 
 ## Evaluation
 
@@ -151,8 +207,8 @@ matrix.
 
 - Swap `tools.py`'s local vector KB and CRM mocks for real Pinecone/Weaviate
   + Salesforce/Zendesk APIs.
-- Expose a small FastAPI service around `agent.run_ticket()` and containerize
-  with Docker.
+- Containerize the FastAPI app with Docker and deploy behind HTTPS.
+- Add API authentication (API keys or OAuth2) to `/process-ticket`.
 - Add a human-feedback loop: when an escalated ticket's human-written
   reply differs significantly from the agent's draft, feed that back
   into few-shot examples or fine-tuning data.
@@ -163,4 +219,4 @@ matrix.
 
 ## Stack
 
-Python · LangGraph · LangChain (Anthropic + Google Gemini) · Pydantic · scikit-learn · SQLite · tenacity · pytest
+Python · LangGraph · LangChain (Anthropic + Google Gemini) · Pydantic · FastAPI · Uvicorn · scikit-learn · SQLite · tenacity · SendGrid · pytest · n8n

@@ -6,8 +6,12 @@ and email/ticketing system (Zendesk, Intercom, Salesforce, etc). They're
 mocked here with small in-memory datasets so the whole project runs with
 zero external dependencies or credentials -- but the function signatures
 and return shapes are what you'd keep if you swapped in real APIs.
+
+Email can be sent via SendGrid when SENDGRID_API_KEY and
+SENDGRID_FROM_EMAIL are set; otherwise it falls back to a safe mock.
 """
 
+import os
 import logging
 import time
 import random
@@ -16,6 +20,9 @@ from typing import List, Dict
 import vector_kb
 
 logger = logging.getLogger("ticket_agent.tools")
+
+SENDGRID_API_KEY = os.environ.get("SENDGRID_API_KEY")
+SENDGRID_FROM_EMAIL = os.environ.get("SENDGRID_FROM_EMAIL")
 
 # --- Mock CRM ------------------------------------------------------------
 
@@ -49,11 +56,54 @@ def lookup_customer(email: str) -> Dict:
     return record
 
 
-def send_email(to: str, subject: str, body: str) -> Dict:
+def _send_email_mock(to: str, subject: str, body: str) -> Dict:
     """Simulate sending the drafted reply to the customer."""
     time.sleep(random.uniform(0.02, 0.05))
     logger.info(f"tool=send_email to={to} subject={subject!r}")
-    return {"status": "sent", "to": to, "subject": subject}
+    return {"status": "sent", "provider": "mock", "to": to, "subject": subject}
+
+
+def _send_email_sendgrid(to: str, subject: str, body: str) -> Dict:
+    """Send the drafted reply via SendGrid."""
+    from sendgrid import SendGridAPIClient
+    from sendgrid.helpers.mail import Mail
+
+    message = Mail(
+        from_email=SENDGRID_FROM_EMAIL,
+        to_emails=to,
+        subject=subject,
+        plain_text_content=body,
+    )
+    sg = SendGridAPIClient(SENDGRID_API_KEY)
+    response = sg.send(message)
+    logger.info(
+        f"tool=send_email provider=sendgrid to={to} subject={subject!r} "
+        f"status_code={response.status_code}"
+    )
+    return {
+        "status": "sent",
+        "provider": "sendgrid",
+        "to": to,
+        "subject": subject,
+        "sendgrid_status_code": response.status_code,
+    }
+
+
+def send_email(to: str, subject: str, body: str) -> Dict:
+    """
+    Send the drafted reply to the customer.
+
+    Uses SendGrid if SENDGRID_API_KEY and SENDGRID_FROM_EMAIL are configured;
+    otherwise falls back to a local mock so the agent can still run and test
+    without external credentials.
+    """
+    if SENDGRID_API_KEY and SENDGRID_FROM_EMAIL:
+        try:
+            return _send_email_sendgrid(to, subject, body)
+        except Exception:
+            logger.exception("SendGrid send failed; falling back to mock")
+            return _send_email_mock(to, subject, body)
+    return _send_email_mock(to, subject, body)
 
 
 def assign_to_human(ticket_id: str, reason: str) -> Dict:
