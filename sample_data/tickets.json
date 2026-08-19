@@ -1,0 +1,50 @@
+[
+  {
+    "ticket_id": "T-1001",
+    "customer_email": "standard@example.com",
+    "subject": "App crashes every time I open it",
+    "body": "Every time I open the app on my phone it crashes immediately. This started after the last update. Can you help?"
+  },
+  {
+    "ticket_id": "T-1002",
+    "customer_email": "vip@example.com",
+    "subject": "Double charged this month",
+    "body": "I was charged twice for my subscription this month. Please look into this and refund the duplicate charge."
+  },
+  {
+    "ticket_id": "T-1003",
+    "customer_email": "angry.customer@example.com",
+    "subject": "This is UNACCEPTABLE",
+    "body": "I have been trying to reach support for a week about my broken account access. This is absolutely unacceptable and I am considering a lawsuit if this isn't fixed immediately."
+  },
+  {
+    "ticket_id": "T-1004",
+    "customer_email": "newuser@example.com",
+    "subject": "How do I reset my password",
+    "body": "I forgot my password and the reset email never arrived. Can someone help me log back in?"
+  },
+  {
+    "ticket_id": "T-1005",
+    "customer_email": "standard@example.com",
+    "subject": "Feature suggestion",
+    "body": "It would be great if you could add dark mode to the mobile app. Loving the product so far, just a small suggestion!"
+  },
+  {
+    "ticket_id": "T-1006",
+    "customer_email": "prospect@example.com",
+    "subject": "CLICK HERE TO WIN A FREE PRIZE!!!",
+    "body": "You have been selected!!! Click http://bit.ly/totally-not-a-scam to claim your prize now!"
+  },
+  {
+    "ticket_id": "T-1007",
+    "customer_email": "standard@example.com",
+    "subject": "Sync not working between devices",
+    "body": "My data isn't syncing between my laptop and phone anymore. It was working fine last week."
+  },
+  {
+    "ticket_id": "T-1008",
+    "customer_email": "vip@example.com",
+    "subject": "Refund request outside window",
+    "body": "I know it's been about a month, but I'd like to request a refund for last month's charge. I haven't used the product much."
+  }
+]

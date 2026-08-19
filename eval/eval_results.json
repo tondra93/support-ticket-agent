@@ -1,0 +1,92 @@
+{
+  "total": 10,
+  "category_accuracy": 1.0,
+  "routing_accuracy": 1.0,
+  "avg_processing_time_ms": 219.9,
+  "confusion_matrix": {
+    "auto_respond->auto_respond": 4,
+    "escalate->escalate": 6
+  },
+  "per_ticket": [
+    {
+      "ticket_id": "EVAL-001",
+      "predicted_category": "technical",
+      "predicted_action": "auto_respond",
+      "expected_category": "technical",
+      "expected_action": "auto_respond",
+      "processing_time_ms": 943.77
+    },
+    {
+      "ticket_id": "EVAL-002",
+      "predicted_category": "refund",
+      "predicted_action": "escalate",
+      "expected_category": "refund",
+      "expected_action": "escalate",
+      "processing_time_ms": 105.75
+    },
+    {
+      "ticket_id": "EVAL-003",
+      "predicted_category": "technical",
+      "predicted_action": "escalate",
+      "expected_category": "technical",
+      "expected_action": "escalate",
+      "processing_time_ms": 172.93
+    },
+    {
+      "ticket_id": "EVAL-004",
+      "predicted_category": "account",
+      "predicted_action": "auto_respond",
+      "expected_category": "account",
+      "expected_action": "auto_respond",
+      "processing_time_ms": 121.09
+    },
+    {
+      "ticket_id": "EVAL-005",
+      "predicted_category": "feature_request",
+      "predicted_action": "escalate",
+      "expected_category": "feature_request",
+      "expected_action": "escalate",
+      "processing_time_ms": 161.18
+    },
+    {
+      "ticket_id": "EVAL-006",
+      "predicted_category": "spam",
+      "predicted_action": "escalate",
+      "expected_category": "spam",
+      "expected_action": "escalate",
+      "processing_time_ms": 130.78
+    },
+    {
+      "ticket_id": "EVAL-007",
+      "predicted_category": "technical",
+      "predicted_action": "auto_respond",
+      "expected_category": "technical",
+      "expected_action": "auto_respond",
+      "processing_time_ms": 123.18
+    },
+    {
+      "ticket_id": "EVAL-008",
+      "predicted_category": "refund",
+      "predicted_action": "escalate",
+      "expected_category": "refund",
+      "expected_action": "escalate",
+      "processing_time_ms": 145.23
+    },
+    {
+      "ticket_id": "EVAL-009",
+      "predicted_category": "billing",
+      "predicted_action": "escalate",
+      "expected_category": "billing",
+      "expected_action": "escalate",
+      "processing_time_ms": 169.51
+    },
+    {
+      "ticket_id": "EVAL-010",
+      "predicted_category": "billing",
+      "predicted_action": "auto_respond",
+      "expected_category": "billing",
+      "expected_action": "auto_respond",
+      "processing_time_ms": 125.59
+    }
+  ]
+}
