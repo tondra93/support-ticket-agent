@@ -218,3 +218,58 @@
 2026-08-19 21:58:36 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1008 reason='category=refund always escalates'
 2026-08-19 21:58:36 | INFO    | ticket_agent.database | database saved result for T-1008
 2026-08-19 21:58:36 | INFO    | ticket_agent |   -> category=refund decision=escalate (178.9ms)
+2026-08-19 22:07:08 | INFO    | ticket_agent | Running in 'fallback' mode (no API key found -- using rule-based fallback)
+2026-08-19 22:07:08 | INFO    | ticket_agent | Processing T-1001: 'App crashes every time I open it'
+2026-08-19 22:07:09 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query='App crashes every time I open it Every time I open the app on my phone it crashes immediately. This started after the last update. Can you help?' results=2
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=lookup_customer email=standard@example.com tier=standard
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1001 reason='urgent priority'
+2026-08-19 22:07:09 | INFO    | ticket_agent.database | database saved result for T-1001
+2026-08-19 22:07:09 | INFO    | ticket_agent |   -> category=technical decision=escalate (1086.3ms)
+2026-08-19 22:07:09 | INFO    | ticket_agent | Processing T-1002: 'Double charged this month'
+2026-08-19 22:07:09 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=refund query='Double charged this month I was charged twice for my subscription this month. Please look into this and refund the duplicate charge.' results=2
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=refund results=2
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=lookup_customer email=vip@example.com tier=enterprise
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1002 reason='category=refund always escalates'
+2026-08-19 22:07:09 | INFO    | ticket_agent.database | database saved result for T-1002
+2026-08-19 22:07:09 | INFO    | ticket_agent |   -> category=refund decision=escalate (156.2ms)
+2026-08-19 22:07:09 | INFO    | ticket_agent | Processing T-1003: 'This is UNACCEPTABLE'
+2026-08-19 22:07:09 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query="This is UNACCEPTABLE I have been trying to reach support for a week about my broken account access. This is absolutely unacceptable and I am considering a lawsuit if this isn't fixed immediately." results=2
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:07:09 | INFO    | ticket_agent.tools | tool=lookup_customer email=angry.customer@example.com tier=pro
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1003 reason='angry sentiment detected; urgent priority'
+2026-08-19 22:07:10 | INFO    | ticket_agent.database | database saved result for T-1003
+2026-08-19 22:07:10 | INFO    | ticket_agent |   -> category=technical decision=escalate (119.1ms)
+2026-08-19 22:07:10 | INFO    | ticket_agent | Processing T-1004: 'How do I reset my password'
+2026-08-19 22:07:10 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=account query='How do I reset my password I forgot my password and the reset email never arrived. Can someone help me log back in?' results=2
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=account results=2
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=lookup_customer email=newuser@example.com tier=standard
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=send_email to=newuser@example.com subject='Re: your account request'
+2026-08-19 22:07:10 | INFO    | ticket_agent.database | database saved result for T-1004
+2026-08-19 22:07:10 | INFO    | ticket_agent |   -> category=account decision=auto_respond (160.3ms)
+2026-08-19 22:07:10 | INFO    | ticket_agent | Processing T-1005: 'Feature suggestion'
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=feature_request results=0
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=lookup_customer email=standard@example.com tier=standard
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1005 reason='low draft confidence (0.45)'
+2026-08-19 22:07:10 | INFO    | ticket_agent.database | database saved result for T-1005
+2026-08-19 22:07:10 | INFO    | ticket_agent |   -> category=feature_request decision=escalate (132.7ms)
+2026-08-19 22:07:10 | INFO    | ticket_agent | Processing T-1006: 'CLICK HERE TO WIN A FREE PRIZE!!!'
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=spam results=0
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=lookup_customer email=prospect@example.com tier=standard
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1006 reason='angry sentiment detected; low draft confidence (0.45)'
+2026-08-19 22:07:10 | INFO    | ticket_agent.database | database saved result for T-1006
+2026-08-19 22:07:10 | INFO    | ticket_agent |   -> category=spam decision=escalate (123.8ms)
+2026-08-19 22:07:10 | INFO    | ticket_agent | Processing T-1007: 'Sync not working between devices'
+2026-08-19 22:07:10 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=technical query="Sync not working between devices My data isn't syncing between my laptop and phone anymore. It was working fine last week." results=2
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=technical results=2
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=lookup_customer email=standard@example.com tier=standard
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=send_email to=standard@example.com subject='Re: your technical request'
+2026-08-19 22:07:10 | INFO    | ticket_agent.database | database saved result for T-1007
+2026-08-19 22:07:10 | INFO    | ticket_agent |   -> category=technical decision=auto_respond (82.5ms)
+2026-08-19 22:07:10 | INFO    | ticket_agent | Processing T-1008: 'Refund request outside window'
+2026-08-19 22:07:10 | INFO    | ticket_agent.vector_kb | tool=vector_kb_search category=refund query="Refund request outside window I know it's been about a month, but I'd like to request a refund for last month's charge. I haven't used the product much." results=2
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=search_knowledge_base category=refund results=2
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=lookup_customer email=vip@example.com tier=enterprise
+2026-08-19 22:07:10 | INFO    | ticket_agent.tools | tool=assign_to_human ticket_id=T-1008 reason='category=refund always escalates'
+2026-08-19 22:07:10 | INFO    | ticket_agent.database | database saved result for T-1008
+2026-08-19 22:07:10 | INFO    | ticket_agent |   -> category=refund decision=escalate (95.1ms)
